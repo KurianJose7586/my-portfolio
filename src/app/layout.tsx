@@ -21,7 +21,7 @@ const caveat = Caveat({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://kurianjose.me"),
+  metadataBase: new URL("https://www.kurianjose.me"),
   title: "Kurian Jose — AI Engineer",
   description: "Kurian Jose builds AI that works off the laptop: smart glasses for field inspection, an office app, and research in retrieval, speech and legal tech.",
   keywords: ["Kurian Jose", "AI Engineer", "Smart Glasses", "Huzuri", "RAG", "Galgotias University"],

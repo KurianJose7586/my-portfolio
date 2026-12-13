@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://kurianjose.me';
+  const baseUrl = 'https://www.kurianjose.me'; // www is the primary domain: the bare one redirects to it
 
   return [
     {
