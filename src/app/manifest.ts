@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: 'AI engineer: smart glasses, office software, retrieval, speech and legal tech',
     start_url: '/',
     display: 'standalone',
-    background_color: '#F4F2EC',
-    theme_color: '#F7D046',
+    background_color: '#F3EFE7',
+    theme_color: '#F3EFE7',
     icons: [
       {
         src: '/icon.png',

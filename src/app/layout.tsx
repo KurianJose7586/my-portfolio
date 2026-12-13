@@ -5,6 +5,7 @@ import "./globals.css";
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
   subsets: ["latin"],
+  preload: false, // the old pages' face; the home page never asks for it
 });
 
 const spaceMono = Space_Mono({
@@ -16,26 +17,27 @@ const spaceMono = Space_Mono({
 const caveat = Caveat({
   variable: "--font-caveat",
   subsets: ["latin"],
+  preload: false, // same: only the old pages use it
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://kurianjose.me"),
-  title: "KURIAN.AI — KINETIC LAB",
-  description: "Neo-Brutalist Portfolio of Kurian Jose - AI Engineer & CS Student",
-  keywords: ["Kurian Jose", "AI Engineer", "Software Developer", "Portfolio", "Neo-Brutalist", "Computer Science"],
+  title: "Kurian Jose — AI Engineer",
+  description: "Kurian Jose builds AI that works off the laptop: smart glasses for field inspection, an office app, and research in retrieval, speech and legal tech.",
+  keywords: ["Kurian Jose", "AI Engineer", "Smart Glasses", "Huzuri", "RAG", "Galgotias University"],
   authors: [{ name: "Kurian Jose" }],
   openGraph: {
     type: "website",
     locale: "en_US",
     url: "/",
-    title: "KURIAN.AI — KINETIC LAB",
-    description: "Neo-Brutalist Portfolio of Kurian Jose - AI Engineer & CS Student",
+    title: "Kurian Jose — AI Engineer",
+    description: "Kurian Jose builds AI that works off the laptop: smart glasses for field inspection, an office app, and research in retrieval, speech and legal tech.",
     siteName: "Kurian Jose Portfolio",
   },
   twitter: {
     card: "summary_large_image",
-    title: "KURIAN.AI — KINETIC LAB",
-    description: "Neo-Brutalist Portfolio of Kurian Jose - AI Engineer & CS Student",
+    title: "Kurian Jose — AI Engineer",
+    description: "Kurian Jose builds AI that works off the laptop: smart glasses for field inspection, an office app, and research in retrieval, speech and legal tech.",
   },
 };
 

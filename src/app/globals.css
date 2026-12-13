@@ -30,7 +30,12 @@
   }
 
   body {
-    @apply bg-paper text-ink font-sans min-h-screen cursor-none relative w-full;
+    @apply bg-paper text-ink font-sans min-h-screen relative w-full;
+  }
+
+  /* only pages that draw their own cursor (CustomCursor) hide the system one */
+  body:has(#custom-cursor) {
+    cursor: none;
   }
 
   body::before {

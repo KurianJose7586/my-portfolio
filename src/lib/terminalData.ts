@@ -17,7 +17,8 @@ export const projectDetails: Record<string, { title: string; content: string }> 
   ])
 );
 
-const projectListing = featuredProjects.map((p) => `  ${slug(p.title).padEnd(12)}${p.tagline}`).join("\n");
+// name on its own line: the longest (gitblametheconstitution) is wider than any column a phone has
+const projectListing = featuredProjects.map((p) => `  ${slug(p.title)}\n      ${p.tagline}`).join("\n");
 
 export const terminalCommands = {
   help: {
@@ -43,7 +44,7 @@ pro tip: press Tab for smart autocomplete. backtick commands are clickable.`,
     title: "Kurian Jose",
     content: `CS student · AI engineer · builder of things that actually work
 
-focus:   legal AI, financial analysis, resume intelligence, automation
+focus:   AI in the field (smart glasses), office software, speech, legal tech
 status:  open to internships, freelance, collabs
 located: India (IST)
 email:   kurianjose005@gmail.com`,
@@ -74,14 +75,14 @@ https://drive.google.com/file/d/1szBawJBbm8d1DGUXkjNI1Z05Yz43rutk/view?usp=shari
 
   skills: {
     title: "── technical skills ────────────────────────────────",
-    content: `ai/ml      RAG, LangChain, FAISS, ColBERTv2, BGE, RRF,
-           LLMs, Groq, Gemini, OpenRouter, prompt eng.
-backend    FastAPI, Node.js, Docker, GCP, MongoDB,
-           PostgreSQL, PostGIS, Redis, Prisma
+    content: `ai/ml      RAG, hybrid search, ColBERTv2, LLM evals, LangGraph,
+           Claude, Gemini, Groq, Qwen3-VL on vLLM, PyTorch
+backend    FastAPI, Node.js, Docker, AWS, GCP, MongoDB,
+           PostgreSQL, pgvector, PostGIS, Redis, Qdrant
 frontend   Next.js, React, React Native, TypeScript,
-           Tailwind, Expo, Streamlit
-systems    Python, Tkinter, ctypes, ESP32, SIM800L,
-           GSM/SMS, PDF automation, multiagent pipelines
+           Tailwind, Expo
+devices    Kotlin, Android, Bluetooth LE, Wi-Fi Direct,
+           ESP32, SIM800L, GSM/SMS
 auth       JWT, OAuth, AWS, Twilio`,
   },
 
@@ -109,7 +110,7 @@ export const fileSystem: FsDir = {
       type: 'file',
       content: `Kurian Jose — CS student · AI engineer · builder of things that actually work
 
-focus:   legal AI, financial analysis, resume intelligence, automation
+focus:   AI in the field (smart glasses), office software, speech, legal tech
 status:  open to internships, freelance, collabs
 located: India (IST)
 email:   kurianjose005@gmail.com`,
@@ -147,6 +148,11 @@ The squad at DevFest 2025! ⚡`,
           content: `GDG Team Meetup @ NVIDIA Lab 🚀
 Technical collaboration and session.`,
         },
+        'one_human_ten_agents.txt': {
+          type: 'file',
+          content: `My talk: One Human, Ten AI Agents 🎤 (29 Nov 2026)
+Ten agents built a startup live on stage. Full house.`,
+        },
         'workshop.txt': {
           type: 'file',
           content: `me Hosting a Technical Workshop 🎤
@@ -175,15 +181,15 @@ Presenting system design, AI, and backend concepts.`,
         'ai-ml.txt': {
           type: 'file',
           content: `ai/ml stack:
-  RAG Pipelines, LangChain, FAISS, ColBERTv2
-  BGE Embeddings, Groq, Gemini, OpenRouter
-  Prompt Engineering, Agentic Workflows`,
+  RAG, hybrid search, ColBERTv2, LLM evals
+  Claude, Gemini, Groq, Qwen3-VL on vLLM
+  LangGraph, PyTorch, agentic workflows`,
         },
         'backend.txt': {
           type: 'file',
           content: `backend/cloud:
   FastAPI, Node.js, Docker, GCP, AWS
-  PostgreSQL, PostGIS, MongoDB, Redis, Prisma`,
+  PostgreSQL, pgvector, PostGIS, MongoDB, Redis, Qdrant`,
         },
         'frontend.txt': {
           type: 'file',
@@ -191,12 +197,11 @@ Presenting system design, AI, and backend concepts.`,
   Next.js, React, React Native
   TypeScript, Tailwind CSS, Figma, Expo`,
         },
-        'systems.txt': {
+        'devices.txt': {
           type: 'file',
-          content: `systems/hardware:
-  Python, Tkinter, ctypes
-  ESP32, SIM800L, GSM/SMS
-  PDF automation, multiagent pipelines`,
+          content: `devices/hardware:
+  Kotlin, Android, Bluetooth LE, Wi-Fi Direct
+  ESP32, SIM800L, GSM/SMS`,
         },
       },
     },
@@ -253,7 +258,7 @@ export const bootSequence: [string, number][] = [
 
   // System init header
   [`BIOS v2.0.4 — kurian-portfolio kernel`, 180],
-  [`Copyright (c) 2024 Kurian Jose. All rights reserved.`, 80],
+  [`Copyright (c) ${new Date().getFullYear()} Kurian Jose. All rights reserved.`, 80],
   [``, 60],
 
   // Hardware check
@@ -270,9 +275,9 @@ export const bootSequence: [string, number][] = [
   [`[ OK  ] mod: identity ................... loaded`, 110],
   [`[ OK  ] mod: rag-pipeline ............... loaded`, 110],
   [`[ OK  ] mod: colbertv2-reranker ......... loaded`, 110],
-  [`[ OK  ] mod: next-js-14 ................. loaded`, 110],
+  [`[ OK  ] mod: next-js-16 ................. loaded`, 110],
   [`[ OK  ] mod: fastapi-backend ............ loaded`, 110],
-  [`[ OK  ] mod: esp32-firmware ............. loaded`, 110],
+  [`[ OK  ] mod: kotlin-ble-glasses ......... loaded`, 110],
   [`[ WARN ] mod: sleep ..................... not found`, 110],
   [`[ ERR  ] mod: that-one-bug .............. couldn't fix that one :(`, 600],
   [`[ SYS ] ignoring. moving on. it's fine. everything is fine.`, 180],

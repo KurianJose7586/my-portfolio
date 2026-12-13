@@ -1,0 +1,296 @@
+/* KurianGPT's window, in the home page's paper, ink and orange. The tokens come from .home.
+   Desktop: a panel docked bottom right. Phone: the whole screen. Commands answer in a terminal block. */
+
+.dialog {
+  inset: 0;
+  width: min(480px, calc(100vw - 48px));
+  height: min(720px, calc(100dvh - 48px));
+  max-width: none;
+  max-height: none;
+  margin: auto 24px 24px auto;
+  padding: 0;
+  border: var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 8px 8px 0 var(--ink);
+  overflow: hidden;
+}
+.dialog::backdrop { background: rgb(11 10 9 / 0.35); }
+:global(html):has(.dialog[open]) { overflow: hidden; }
+
+.box {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 8px 8px 12px;
+  background: var(--ink);
+  color: var(--paper);
+}
+.head > div { margin-right: auto; }
+.face {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  object-position: 50% 8%;
+  border: 2px solid var(--paper);
+  background: var(--accent);
+}
+.title {
+  margin: 0;
+  font: 400 28px/1 var(--display);
+  text-transform: uppercase;
+}
+.sub {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0 0;
+  color: var(--stone);
+  font: 400 11px/1.2 var(--mono);
+  white-space: nowrap;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.tool {
+  flex: none;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 12px;
+  border: 2px solid var(--paper);
+  background: none;
+  color: inherit;
+  font: 700 12px/1 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.tool:hover { background: var(--paper); color: var(--ink); }
+
+/* the conversation */
+.log {
+  position: relative; /* offsetTop counts from here */
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 20px 16px 28px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.who {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font: 700 11px/1.2 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.you { align-self: flex-end; max-width: 85%; text-align: right; }
+.you p {
+  margin: 0;
+  padding: 10px 14px;
+  background: var(--ink);
+  color: var(--paper);
+  font: 700 16px/1.4 var(--sans);
+  text-align: left;
+}
+.gpt .who::before,
+.thinking .who::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  background: var(--accent);
+}
+.text {
+  padding: 14px 16px;
+  border: var(--rule);
+  background: var(--paper);
+  font: 500 16px/1.5 var(--sans);
+}
+.line,
+.bullet { display: block; min-height: 0.75em; }
+.bullet { position: relative; padding-left: 18px; }
+.bullet::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.62em;
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+}
+.text a { text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+/* command output keeps the terminal: mono, on ink */
+.cmd .text {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  font: 400 14px/1.6 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.cmd .text .run { border-color: var(--paper); color: var(--paper); }
+.err p {
+  margin: 0;
+  padding: 12px 14px;
+  border: 2px solid var(--accent-deep);
+  font: 500 15px/1.5 var(--sans);
+}
+.err a { text-decoration: underline; }
+.thinking p {
+  margin: 0;
+  font: 700 13px/1.4 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.caret {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.05em;
+  margin-left: 6px;
+  vertical-align: text-bottom;
+  background: var(--accent);
+}
+
+/* a command, shown as a key you can press */
+.run {
+  display: inline-block;
+  margin: 0 2px;
+  padding: 1px 6px;
+  border: 2px solid var(--ink);
+  background: none;
+  color: var(--ink);
+  font: 700 12px/1.4 var(--mono);
+  letter-spacing: 0.04em;
+}
+.run:hover { background: var(--accent); color: var(--ink); border-color: var(--ink); }
+
+/* first screen: a hello, questions to tap, the commands */
+.start { display: flex; flex-direction: column; gap: 16px; margin-block: auto; }
+.hello {
+  margin: 0;
+  color: var(--accent-deep);
+  font: 400 30px/1.1 var(--hand);
+  rotate: -2deg;
+}
+.suggest { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.suggest button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 10px 14px;
+  border: var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+  font: 700 16px/1.3 var(--sans);
+  text-align: left;
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: background-color 0.2s var(--ease), translate 0.15s var(--ease), box-shadow 0.15s var(--ease);
+}
+.suggest button:hover { background: var(--accent); }
+.suggest button:active { translate: 4px 4px; box-shadow: 0 0 0 var(--ink); }
+.cmds { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 4px; margin: 4px 0 0; }
+.cmds > span { margin-right: 4px; color: var(--muted); font: 400 12px/1 var(--mono); text-transform: uppercase; letter-spacing: 0.06em; }
+.cmds .run { min-height: 40px; padding: 4px 8px; }
+
+/* the input line */
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 12px 12px 16px;
+  border-top: var(--rule);
+  background: var(--paper);
+}
+.prompt { color: var(--accent-deep); font: 700 20px/1 var(--mono); }
+.bar input {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  padding: 0 4px;
+  border: 0;
+  border-bottom: var(--rule);
+  background: none;
+  color: var(--ink);
+  font: 500 16px/1 var(--sans); /* 16px: phones don't zoom in on focus */
+  outline: none;
+}
+.bar input:focus-visible { border-bottom-color: transparent; } /* the outline is the focus mark: one edge, not two */
+.bar input::placeholder { color: var(--muted); }
+.send {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border: var(--rule);
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--ink);
+  font: 700 20px/1 var(--mono);
+  transition: rotate 0.2s var(--ease);
+}
+.send:hover:not(:disabled) { rotate: -45deg; }
+.send:disabled { opacity: 0.4; }
+.keys {
+  margin: 0;
+  padding: 0 16px 10px;
+  background: var(--paper);
+  color: var(--muted);
+  font: 400 10.5px/1.3 var(--mono);
+  letter-spacing: 0.04em;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.dialog :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.log :focus-visible,
+.bar :focus-visible { outline-color: var(--ink); }
+
+/* phone: the whole screen, the input under the thumb, no keyboard hints */
+@media (max-width: 767px) {
+  .dialog {
+    width: 100%;
+    height: 100dvh;
+    margin: 0;
+    border: 0;
+    box-shadow: none;
+  }
+  .log { padding: 16px 16px 24px; }
+  .bar { padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+  .keys { display: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dialog[open] { animation: rise 0.4s var(--ease); }
+  .gpt .line,
+  .gpt .bullet { animation: up 0.4s calc(var(--i) * 40ms) var(--ease) both; }
+  .caret { animation: blink 1s steps(1) infinite; }
+  @media (max-width: 767px) {
+    .dialog[open] { animation: slide 0.45s var(--ease); }
+  }
+}
+@keyframes rise { from { opacity: 0; translate: 0 24px; } }
+@keyframes slide { from { translate: 0 100%; } }
+@keyframes up { from { opacity: 0; translate: 0 8px; } }
+@keyframes blink { 50% { opacity: 0; } }

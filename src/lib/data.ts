@@ -22,15 +22,13 @@ export const siteConfig = {
   resume: "https://drive.google.com/file/d/1vW57HLq8cGeJr4fKsaDo_qvrBSRrcoGm/view?usp=sharing",
   timezone: "IST (India)",
   availability: "Open to internships, freelance AI projects and collaborations",
-  education: "B.Tech in Computer Science and Engineering (AI & ML specialization), Galgotias University, Greater Noida — started 2023",
+  education: "B.Tech in Computer Science and Engineering (AI & ML specialization), Galgotias University, Greater Noida — 2023 to 2027",
 };
 
 export const heroData = {
   typewriter: [
-    "I build AI tools for law, finance, and automation",
-    "Turning complex AI into practical business solutions",
-    "Engineering next-gen agentic workflows.",
-    "Hybrid retrieval is the future of RAG.",
+    "I build AI that leaves the laptop.",
+    "Smart glasses, an office app, and a few research rabbit holes.",
     "Vigorously coding the Messy Real World.",
   ],
 };
@@ -38,9 +36,8 @@ export const heroData = {
 export const bioData = {
   headline: "Beyond the Notebook.",
   content: [
-    "I build AI that actually works in the real world — not demo-ware, not generic chatbot wrappers. My focus is domain-specific: education, legal research, finance, business automation. If there's a messy, high-stakes workflow that professionals hate doing manually, that's where I want to put AI.",
-    "I'm a Computer Science student who ships. Huzuri, my all-in-one office platform, runs live with 3,000+ automated tests behind it. At LrnAi I built ELIE, an NCERT-grounded voice tutor now on Google Play. On the side, TwinlyAI turns resumes into AI twins recruiters can chat with, and Agent Notch keeps every coding agent on my machine in one Dynamic-Island-style notch.",
-    "I also do research: TriRank, a training-free retrieval pipeline that reranks fused BM25 + BGE-large candidates with ColBERTv2, reaches 0.3825 MRR@10 on MS MARCO.",
+    "I build AI for people who'd rather not sit at a laptop: a technician on a night patrol, an office manager, a kid revising for exams. Real tools, not demo-ware, not generic chatbot wrappers.",
+    "Right now I'm interning at Enestock, where I lead a small team building AI smart glasses. On the side I build Huzuri, an office app, with two friends. And when a problem won't leave me alone, it turns into research, like TriRank, my paper on search.",
   ],
   footer: "(The only time my actual notebook comes out is during a 3am lightbulb moment when I'm supposed to be studying for midsems.)",
 };
@@ -57,19 +54,42 @@ export const featuredProjects: {
   logo?: string;
 }[] = [
   {
+    title: "AI Smart Glasses",
+    tagline: "The technician's view, live, to an engineer anywhere.",
+    description: "Built at Enestock. An engineer back at base sees what the technician sees and talks them through the job, while an AI checks every photo for defects. I worked out the glasses' Bluetooth protocol and built the app around it.",
+    tech: ["Kotlin", "Android", "Bluetooth LE", "Qwen3-VL"],
+    status: "Field-tested on night patrols",
+    // Add { label: "Watch the demo", href: "/glasses-demo.mp4" } once the final cut is in public/.
+    links: [],
+    color: "punch-pink",
+  },
+  {
     title: "Huzuri",
     tagline: "The whole office, in one app.",
-    description: "An all-in-one workspace for small Indian companies: tasks with automatic follow-ups, attendance, leave, meetings turned into minutes, AI email triage and resume screening. Its assistant runs on Claude tool use: every tool acts with the asking user's own permissions, and any citation that didn't come from a tool's results is dropped before it reaches you.",
-    tech: ["FastAPI", "Next.js", "PostgreSQL", "Claude API", "Kotlin"],
-    status: "Live with a demo login · team of 3, I wrote most of the backend",
+    description: "Tasks that chase themselves, attendance from the office camera, and meetings that write their own minutes. Built with two friends; I wrote most of the backend.",
+    tech: ["FastAPI", "Next.js", "Kotlin", "Claude API"],
+    status: "Live",
     links: [{ label: "Try the demo", href: "https://huzuri.in/login" }],
     color: "cyber-yellow",
+    logo: "/huzuri.png",
+  },
+  {
+    title: "git blame the Constitution",
+    tagline: "Every Indian law, as a git repo.",
+    description: "Parliament amends laws in plain English, and people still apply the changes by hand. I rebuild each law one amendment at a time, so you can see what changed, and when.",
+    tech: ["Python", "Git", "JavaScript"],
+    status: "First two laws are in",
+    links: [
+      { label: "Open the reader", href: "https://kurianjose7586.github.io/git-blame-the-constitution/" },
+      { label: "GitHub", href: "https://github.com/KurianJose7586/git-blame-the-constitution" },
+    ],
+    color: "white",
   },
   {
     title: "TwinlyAI",
-    tagline: "Your resume, turned into an AI twin recruiters can talk to.",
-    description: "Upload a resume and link your GitHub; TwinlyAI builds a chat-and-voice twin that answers recruiter questions from your actual work. Retrieval runs on MongoDB Atlas Vector Search, chat on Groq, and the backend ships to AWS App Runner through CI. 100+ users at MVP launch.",
-    tech: ["Next.js", "FastAPI", "MongoDB Vector Search", "Groq", "AWS"],
+    tagline: "Your resume, as an AI twin recruiters can talk to.",
+    description: "Upload a resume, link your GitHub, and recruiters can ask your twin anything about your work, by chat or voice. 100+ people signed up at launch.",
+    tech: ["Next.js", "FastAPI", "MongoDB", "Groq"],
     links: [
       { label: "Try TwinlyAI", href: "https://www.twinlyai.app" },
       { label: "GitHub", href: "https://github.com/KurianJose7586/TwinlyAI-frontend" },
@@ -80,9 +100,9 @@ export const featuredProjects: {
   {
     title: "Agent Notch",
     tagline: "All your coding agents. One notch.",
-    description: "A Dynamic-Island-style notch for Windows that tracks every coding agent (Claude Code, Copilot, OpenCode, Antigravity), lets you approve their requests with one key or from your phone, and lets agents on different PCs message each other over git, no server needed.",
-    tech: ["Electron", "Node.js", "MCP", "PowerShell"],
-    status: "v0.3.11 · open source (MIT)",
+    description: "A Dynamic Island for Windows that shows what every coding agent is up to, and lets you approve them with one key, even from your phone.",
+    tech: ["Electron", "Node.js", "MCP"],
+    status: "Open source",
     links: [
       { label: "Website", href: "https://agent-notch-nine.vercel.app" },
       { label: "GitHub", href: "https://github.com/KurianJose7586/notch" },
@@ -93,9 +113,8 @@ export const featuredProjects: {
   {
     title: "CabLite",
     tagline: "Ride-hailing that works when the internet doesn't.",
-    description: "Book a cab with zero data: requests travel as SMS, places are searched from an on-device SQLite FTS5 index, and PostGIS matches the nearest driver. A built-in ghost-driver simulator makes it demoable anywhere.",
-    tech: ["React Native", "Node.js", "PostGIS", "SQLite FTS5", "SMS"],
-    status: "Next up: ESP32 + SIM800L gateway to replace the cloud SMS relay",
+    description: "Book a cab over plain SMS, with zero data. Search works offline, and a fake-driver simulator lets you demo it anywhere.",
+    tech: ["React Native", "Node.js", "PostGIS", "SMS"],
     links: [
       { label: "Landing page", href: "https://cablite.vercel.app" },
       { label: "GitHub", href: "https://github.com/KurianJose7586/Cablite-offline" },
@@ -107,70 +126,20 @@ export const featuredProjects: {
 
 // One line each. The first few show; the rest sit behind a "show more" toggle.
 export const moreProjects: { title: string; blurb: string; tech: string[]; href?: string; badge?: string }[] = [
-  {
-    title: "CursorOS",
-    blurb: "A Windows overlay you talk to: ask for a file in plain English and it searches the Windows index and your open folders in parallel, or proposes a folder clean-up you approve first.",
-    tech: ["Python", "Gemini", "Groq"],
-    href: "https://github.com/KurianJose7586/CursorOS-backend",
-  },
-  {
-    title: "SentraSec AI",
-    blurb: "4-in-1 AI security toolkit: phishing, code vulnerabilities, config risk. Team build; I wrote the LLM tool router and the AI core.",
-    tech: ["Gemini", "Python", "Next.js"],
-    href: "https://github.com/Snehadas2005/devfest-security-suite",
-    badge: "🏆 2nd Runner-Up · GDG Noida Buildethon",
-  },
-  {
-    title: "SHIELD",
-    blurb: "Smart India Hackathon: an AI layer over border-post CCTV that flags intrusions, number plates and odd behaviour. Team build; I built the behaviour-anomaly engine and the plate-reader benchmarks.",
-    tech: ["YOLOv8", "OpenCV", "FastAPI", "Electron"],
-    href: "https://github.com/Sarthaksinghcse/IBVAP",
-  },
-  {
-    title: "Ops Desk",
-    blurb: "An ops work tracker built to survive concurrency: row locks, version checks, idempotency keys, an outbox worker and an append-only audit log, all tested under parallel load.",
-    tech: ["Node.js", "PostgreSQL", "React"],
-    badge: "take-home",
-  },
-  {
-    title: "Build_Trust",
-    blurb: "A specialist marketplace where an AI project manager scopes your job one question at a time, then gates the estimate behind OTP sign-in.",
-    tech: ["React", "FastAPI", "Groq", "Dataverse"],
-    href: "https://build-trust-frontend.vercel.app",
-  },
-  {
-    title: "BeaconBRD",
-    blurb: "Turns Slack and Gmail threads into business requirement documents. Team build; I wrote the BRD generation engine.",
-    tech: ["FastAPI", "Groq", "Google ADK"],
-    href: "https://beacon-brd.vercel.app",
-  },
-  {
-    title: "Sortpile",
-    blurb: "GST paperwork for CA offices: files every bill by GSTIN, builds the purchase register and flags input-tax-credit risk.",
-    tech: ["Flask", "Next.js", "Gemini"],
-  },
-  {
-    title: "GPT-2 on a DGX",
-    blurb: "Trained GPT-2 (124M) from scratch on FineWeb-Edu on the college DGX: val loss 3.03, HellaSwag 0.304.",
-    tech: ["PyTorch", "Kubernetes", "DDP"],
-  },
-  {
-    title: "VanDisha",
-    blurb: "Smart India Hackathon: maps Forest Rights Act claims from scanned PDFs and recommends welfare schemes using satellite vegetation data.",
-    tech: ["FastAPI", "PostGIS", "Sentinel-2", "Mapbox"],
-  },
-  {
-    title: "Varia",
-    blurb: "Scores how well a landing page matches its ad, then rewrites the copy above the fold: a six-agent pipeline with a validator.",
-    tech: ["FastAPI", "Playwright", "Gemini"],
-    badge: "take-home",
-  },
-  {
-    title: "AI Lawyer",
-    blurb: "RAG chatbot that answers questions from legal PDFs with DeepSeek-R1.",
-    tech: ["LangChain", "FAISS", "Streamlit"],
-    href: "https://github.com/KurianJose7586/Ai-lawyer-project",
-  },
+  { title: "Lost in Transcription", blurb: "A map of where speech recognition stops understanding India, district by district.", tech: ["Python", "Whisper"], href: "https://kurianjose7586.github.io/lost-in-transcription/", badge: "research" },
+  { title: "Exoskeleton Digital Twin", blurb: "Simulated people walking in an exoskeleton. Better assistance cut their simulated muscle effort by 34%.", tech: ["OpenSim", "PyTorch"], href: "https://github.com/KurianJose7586/opensim-exo-fatigue", badge: "capstone" },
+  { title: "Clarad", blurb: "Radiology reports the doctor just says out loud. A side project with two friends.", tech: ["React", "Kotlin"] },
+  { title: "Crew Canvas", blurb: "Ten AI agents build a startup on one canvas while you make the big calls. Made for my talk.", tech: ["Python", "Claude"], href: "https://crew-canvas.vercel.app", badge: "talk demo" },
+  { title: "CursorOS", blurb: "Ask your Windows PC for a file in plain English.", tech: ["Python", "Gemini"], href: "https://github.com/KurianJose7586/CursorOS-backend" },
+  { title: "SentraSec AI", blurb: "A 4-in-1 AI security toolkit. I built the AI core.", tech: ["Gemini", "Python"], href: "https://github.com/Snehadas2005/devfest-security-suite", badge: "2nd runner-up, GDG Buildethon" },
+  { title: "SHIELD", blurb: "AI on border CCTV that flags intruders, number plates and odd behaviour. Smart India Hackathon.", tech: ["YOLOv8", "OpenCV"], href: "https://github.com/Sarthaksinghcse/IBVAP" },
+  { title: "Ops Desk", blurb: "A work tracker that stays correct when everyone clicks at once.", tech: ["Node.js", "PostgreSQL"], badge: "take-home" },
+  { title: "Build_Trust", blurb: "A marketplace where an AI project manager scopes your job, one question at a time.", tech: ["React", "FastAPI"], href: "https://build-trust-frontend.vercel.app" },
+  { title: "BeaconBRD", blurb: "Turns Slack and Gmail threads into requirement docs.", tech: ["FastAPI", "Groq"], href: "https://beacon-brd.vercel.app" },
+  { title: "Sortpile", blurb: "Sorts a CA office's GST paperwork for them.", tech: ["Flask", "Gemini"] },
+  { title: "GPT-2 on a DGX", blurb: "Trained GPT-2 from scratch on the college supercomputer.", tech: ["PyTorch"] },
+  { title: "VanDisha", blurb: "Maps forest-rights claims from scanned PDFs. Smart India Hackathon.", tech: ["FastAPI", "PostGIS"] },
+  { title: "Varia", blurb: "Checks whether a landing page matches its ad, then rewrites it.", tech: ["Playwright", "Gemini"], badge: "take-home" },
 ];
 
 export const researchData = {
@@ -195,18 +164,18 @@ export const researchData = {
 
 export const techArsenal = [
   {
-    category: "GEN_AI // NLP_STACK",
-    skills: ["RAG Pipelines", "LangChain", "FAISS", "ColBERTv2", "BGE Embeddings", "Prompt Engineering"],
+    category: "AI // MODELS",
+    skills: ["RAG & Search", "LLM Evals", "Claude API", "vLLM", "LangGraph", "PyTorch"],
     color: "punch-pink",
   },
   {
     category: "BACKEND // CLOUD",
-    skills: ["FastAPI", "Node.js", "Docker", "GCP", "AWS", "PostgreSQL", "Prisma"],
+    skills: ["FastAPI", "Node.js", "PostgreSQL", "Redis", "Docker", "AWS"],
     color: "electric-cyan",
   },
   {
-    category: "FRONTEND // PRODUCT",
-    skills: ["Next.js", "React Native", "TypeScript", "Tailwind CSS", "Figma"],
+    category: "PRODUCT // DEVICES",
+    skills: ["Next.js", "TypeScript", "Kotlin", "Android", "React Native", "Tailwind"],
     color: "cyber-yellow",
   },
 ];
@@ -216,59 +185,71 @@ export const experienceData = [
     role: "Engineering Intern",
     company: "Enestock",
     period: "Sep 2026 – Present",
-    description: "Building the software side of AI smart glasses that help technicians inspect railway overhead power lines.",
+    description: "I lead a team of three building AI smart glasses for field inspection.",
     highlights: [
-      "Wrote the Kotlin library that drives DPVR smart glasses: a Bluetooth command queue and framing, photo transfer over Wi-Fi Direct and photo reassembly, tested against a fake-glasses double.",
-      "Photos feed a vision-language model (Qwen3-VL on vLLM) that checks each mast against a 65-item checklist and speaks defects back to the technician.",
+      "Worked out the glasses' Bluetooth and Wi-Fi protocol and wrote the Kotlin library that drives them.",
+      "Built live video and two-way voice, so an engineer off site can see and guide the technician.",
+      "Took them out on night patrols, into a train depot and a big station's parcel office.",
     ],
-    tech: ["Kotlin", "Android", "Bluetooth LE", "Wi-Fi Direct", "vLLM"],
+    tech: ["Kotlin", "Android", "Bluetooth LE", "vLLM"],
     color: "cyber-yellow"
   },
   {
     role: "AI and Product Engineering Intern",
     company: "LrnAi Technologies",
     period: "July 2026 – October 2026",
-    description: "Built ELIE, the NCERT-grounded chat and voice AI tutor in the LrnAi learning app, live on the web and Google Play.",
+    description: "Built ELIE, the AI tutor in the LrnAi app, now on Google Play.",
     highlights: [
-      "Replaced regex intent routing with a state-constrained LLM router: 37/55 → 50/55 correct on hand-labelled Hinglish student messages.",
-      "Tuned pgvector search so textbook retrieval Recall@3 rose from 25% to 90% and empty results fell from 45% to 0%.",
-      "Added a blind-solve verifier that catches 12 of 13 wrong answer keys in AI-generated quizzes, and roughly halved AI cost per student.",
+      "Got the right textbook passage into the top 3 results 90% of the time, up from 25%.",
+      "Built a checker that catches 12 of 13 wrong answers in AI-made quizzes.",
+      "Roughly halved the AI cost per student.",
     ],
-    tech: ["Node.js", "PostgreSQL + pgvector", "Gemini", "Redis", "React + Capacitor"],
+    tech: ["Node.js", "pgvector", "Gemini", "Redis"],
     color: "electric-cyan"
+  },
+  {
+    role: "AI / Backend Engineer (Freelance)",
+    company: "Flyio.ai",
+    period: "July 2026 – Present",
+    description: "The search and itinerary backend for a travel planner.",
+    highlights: [
+      "Built hybrid search over travel knowledge: keyword and embedding results, reranked by ColBERTv2.",
+      "When it doesn't know a place, it scrapes it, stores it and tries again.",
+    ],
+    tech: ["FastAPI", "Qdrant", "Fly.io"],
+    color: "punch-pink"
   },
   {
     role: "AI/ML Developer Intern",
     company: "Astron Financial Advisors",
     period: "June 2025 – August 2025",
-    description: "My first dive into building AI systems that solved actual business problems instead of classroom assignments. I worked on legal-tech and financial automation tools, building everything from RAG pipelines to backend APIs.",
+    description: "My first internship: AI for lawyers and accountants.",
     highlights: [
-      "Built a Legal Case Brief Generator that summarized 250+ page legal documents and cut review time by roughly 40%.",
-      "Developed an AI legal research assistant capable of retrieving and ranking relevant Supreme Court judgments with 85% relevance accuracy.",
-      "Automated GST reconciliation for 1,200+ invoices, helping identify financial discrepancies with minimal manual effort.",
-      "Containerized and deployed backend services using Flask and Docker, making deployments far less painful."
+      "Built a case-brief generator for 250+ page judgments that cut review time by about 40%.",
+      "Automated GST reconciliation across 1,200+ invoices.",
     ],
-    tech: ["Python", "Flask", "Docker", "RAG", "LLMs", "FAISS", "PostgreSQL"],
+    tech: ["Python", "Flask", "FAISS", "Docker"],
     color: "white"
   },
   {
     role: "Tech Lead & Core Member",
     company: "GDG on Campus — Galgotias University",
     period: "2025 – Present",
-    description: "I helped build our university's Google Developer Groups chapter from the ground up. Besides organizing events, I spend most of my time mentoring students, reviewing projects, and convincing people that debugging is, in fact, part of programming.",
+    description: "I co-founded our university's Google Developer Groups chapter, and spend most of my time convincing people that debugging is, in fact, part of programming.",
     highlights: [
-      "Co-founded the GDG chapter at Galgotias University.",
-      "Helped organize a 100+ participant hackathon.",
-      "Mentored students in AI, backend engineering, and system design.",
-      "Worked closely with teams to turn ideas into working products."
+      "Helped run a 100+ person hackathon and 10+ events.",
+      "Mentor students on AI and backend projects.",
     ],
-    tech: ["Leadership", "Mentorship", "System Design", "Event Organization"],
+    tech: ["Mentoring", "Events"],
     color: "punch-pink"
   }
 ];
 
 // Extra facts for KurianGPT (/api/chat) that the page doesn't show.
 export const assistantNotes = [
+  "Kurian doesn't name the client or the sites of his Enestock smart-glasses work publicly. If asked, say they aren't public.",
+  "Clarad is Kurian's own side project with two friends, not internship work.",
+  "Kurian gave the talk 'One Human, Ten AI Agents' at Galgotias University on 29 November 2026 and built Crew Canvas as its live demo.",
   "Huzuri is Kurian's own project, separate from his Enestock internship. Its parts: a FastAPI + PostgreSQL backend, a Next.js web app, a Kotlin Android app, and an assistant on the Claude API.",
   "TwinlyAI internals: a LangGraph ReAct agent on Groq; GitHub code indexed in Qdrant; voice via Groq Whisper speech-to-text and edge-tts; CI/CD with GitHub Actions to Amazon ECR and AWS App Runner.",
   "At LrnAi, Kurian also built a Bayesian Knowledge Tracing model of what each student has mastered.",

@@ -196,6 +196,7 @@ export default function InteractionEffects() {
   useEffect(() => {
     function onMouseDown(e: MouseEvent) {
       if (e.button !== 0) return;
+      if (isTouchDevice()) return; // a tap's marker is for other visitors' cursors, which phones don't show
       if (isTypingTarget(e.target)) return;
       const menu = document.getElementById("kurian-emoji-menu");
       if (menu?.contains(e.target as Node)) return;

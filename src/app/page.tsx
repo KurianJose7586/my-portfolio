@@ -1,16 +1,8 @@
-import { cookies } from "next/headers";
-import ClientPage from "./ClientPage";
+import type { Metadata } from "next";
+import Home from "@/components/home/Home";
 
-export default async function Page() {
-  const cookieStore = await cookies();
-  const splashTimestamp = cookieStore.get("kurian_splash_timestamp");
-  const now = new Date().getTime();
-  const twoHours = 2 * 60 * 60 * 1000;
-  
-  let showSplash = true;
-  if (splashTimestamp && now - parseInt(splashTimestamp.value) < twoHours) {
-    showSplash = false;
-  }
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
-  return <ClientPage initialShowSplash={showSplash} />;
+export default function Page() {
+  return <Home />;
 }
