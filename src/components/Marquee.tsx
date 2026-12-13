@@ -1,10 +1,10 @@
 const items = [
-  { text: "AI TOOLS FOR LAW & FINANCE", color: "text-white" },
-  { text: "AGENTIC WORKFLOWS", color: "text-electric-cyan" },
+  { text: "AI SMART GLASSES", color: "text-white" },
+  { text: "HUZURI", color: "text-cyber-yellow" },
   { text: "TWINLY AI", color: "text-punch-pink" },
-  { text: "CURSOR OS", color: "text-cyber-yellow" },
-  { text: "TRIRANK HYBRID RETRIEVAL", color: "text-white" },
-  { text: "CABLITE & AI LAWYER", color: "text-electric-cyan" },
+  { text: "AGENT NOTCH", color: "text-electric-cyan" },
+  { text: "TRIRANK", color: "text-white" },
+  { text: "GIT BLAME THE CONSTITUTION", color: "text-cyber-yellow" },
 ];
 
 export default function Marquee() {

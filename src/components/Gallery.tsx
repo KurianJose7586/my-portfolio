@@ -10,11 +10,11 @@ interface Photo {
 }
 
 const photosData: Photo[] = [
+  { src: "/gallery-photos/talk-agent-slide.jpg", caption: "My talk: One Human, Ten AI Agents 🎤" },
+  { src: "/gallery-photos/talk-crew-canvas.jpg", caption: "Ten agents, one canvas, my call" },
+  { src: "/gallery-photos/talk-full-house.jpg", caption: "Full house! 🙌" },
+  { src: "/gallery-photos/talk-campus-problem.jpg", caption: "Shout a campus problem 📣" },
   { src: "/gallery-photos/Community Team Group Photo - NVIDIA LAB.jpeg", caption: "GDG Team Meet @ NVIDIA Lab 🚀" },
-  { src: "/gallery-photos/DevFest Noida 2025 Team.jpeg", caption: "DevFest Noida 2025 Organizers" },
-  { src: "/gallery-photos/Devfest_2025_noida team.jpeg", caption: "The Squad at DevFest 2025! ⚡" },
-  { src: "/gallery-photos/GDG Hackathon day participats coding .jpeg", caption: "Hacking in progress... 💻" },
-  { src: "/gallery-photos/GDG Team Meetup.jpeg", caption: "GDG Galgotias Core Meetup" },
   { src: "/gallery-photos/GDG hackathon wrap team pic.jpeg", caption: "GDG Hackathon Wrap-up!" },
   { src: "/gallery-photos/me Hosting a Technical Workshop.jpeg", caption: "Hosting a Tech Workshop 🎤" },
   { src: "/gallery-photos/me at devfest noida 2025.jpeg", caption: "DevFest Noida 2025 stage!" },

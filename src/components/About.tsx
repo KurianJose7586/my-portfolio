@@ -8,7 +8,7 @@ import GithubActivity from "./GithubActivity";
 // Keyword highlights sweep in once the paragraph is on screen
 const HIGHLIGHTS: [RegExp, string, string][] = [
   [/(not demo-ware, not generic chatbot wrappers)/g, "bg-cyber-yellow-highlight", "0.2s"],
-  [/(agentic workflows, RAG pipelines)/g, "bg-electric-cyan-highlight", "0.4s"],
+  [/(AI smart glasses)/g, "bg-electric-cyan-highlight", "0.4s"],
   [/(TriRank)/g, "bg-punch-pink-highlight", "0.4s"],
 ];
 
