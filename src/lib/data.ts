@@ -180,6 +180,13 @@ export const techArsenal = [
   },
 ];
 
+// Funny, but every one is true: the talk, git blame the Constitution, the DevFest photo up top.
+export const numbers = [
+  { n: "10", label: "AI agents I bossed around on stage. At the same time." },
+  { n: "2", label: "Indian laws rebuilt as git repos. Parliament, please slow down." },
+  { n: "1", label: "Octocat plush, hugged at DevFest Noida. Evidence above." },
+];
+
 export const experienceData = [
   {
     role: "Engineering Intern",

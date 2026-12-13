@@ -4,7 +4,9 @@ import Image from "next/image";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { projectDetails } from "@/lib/projectDetails";
-import { bioData, experienceData, featuredProjects, heroData, moreProjects, researchData, siteConfig, techArsenal } from "@/lib/data";
+import { roleStop } from "@/lib/tour";
+import { slug } from "@/lib/terminalData";
+import { bioData, experienceData, featuredProjects, heroData, moreProjects, numbers, researchData, siteConfig, techArsenal } from "@/lib/data";
 import { Ask, Avatar, Clock, ContactForm, Count, Dock, Drag, GPT, Live, Menu, OpenGPT, Toss } from "./client";
 import s from "./home.module.css";
 
@@ -12,12 +14,6 @@ const anton = Anton({ weight: "400", subsets: ["latin"], variable: "--font-anton
 const interTight = Inter_Tight({ subsets: ["latin"], variable: "--font-inter-tight" });
 const hand = Gochi_Hand({ weight: "400", subsets: ["latin"], variable: "--font-hand", preload: false }); // the notes write in late anyway
 
-// Funny, but every one is true: the talk, git blame the Constitution, the DevFest photo up top.
-const stats = [
-  { n: "10", label: "AI agents I bossed around on stage. At the same time." },
-  { n: "2", label: "Indian laws rebuilt as git repos. Parliament, please slow down." },
-  { n: "1", label: "Octocat plush, hugged at DevFest Noida. Evidence above." },
-];
 
 // Experience grouped by the year each role started, between two bookends.
 const startYear = (period: string) => period.match(/\d{4}/)?.[0];
@@ -206,7 +202,7 @@ export default function Home() {
                 </span>
               </summary>
               <div className={s.rowMore}>
-                <div className={s.rowStory}>
+                <div className={s.rowStory} data-tour={`project:${slug(p.title)}`}>
                   <p className={s.body}>{p.description}</p>
                   {projectDetails[p.title] && (
                     <details className={s.writeup}>
@@ -270,8 +266,8 @@ export default function Home() {
 
       {/* big numbers: A2, 23 */}
       <section className={s.stats} aria-label="Numbers">
-        {stats.map((x) => (
-          <div className={s.stat} key={x.n}>
+        {numbers.map((x, i) => (
+          <div className={s.stat} key={x.n} data-tour={`number:${i + 1}`}>
             <Count className={s.statNum} to={x.n} />
             <p className={s.statLine}>{x.label}</p>
           </div>
@@ -280,7 +276,7 @@ export default function Home() {
 
       {/* about, as a scrapbook: the personal layer */}
       <section className={s.scrap} id="about" aria-labelledby="about-title">
-        <div className={s.scrapText}>
+        <div className={s.scrapText} data-tour="about">
           <span className={s.label}>About</span>
           <h2 className={s.head} id="about-title">
             Off the{" "}
@@ -302,7 +298,7 @@ export default function Home() {
             <Arrow v="up" className={s.doodle} />
           </p>
         </div>
-        <div className={s.pile}>
+        <div className={s.pile} data-tour="photos">
           {polaroids.map((p) => (
             <Drag key={p.src} className={`${s.polaroid} ${p.tall ? s.tall : ""}`} style={place(p.x, p.y, p.wd, p.r)}>
               <span className={s.tape} />
@@ -326,7 +322,7 @@ export default function Home() {
       <section className={s.research} id="research" aria-labelledby="research-title">
         <div className={s.researchText}>
           <span className={s.label}>Research · preprint 2026</span>
-          <h2 className={s.head} id="research-title">
+          <h2 className={s.head} id="research-title" data-tour="research">
             TriRank<span className={s.stop}>.</span>
             <span className={`${s.hand} ${s.firstAuthor}`} aria-hidden>
               first author!
@@ -347,7 +343,9 @@ export default function Home() {
           </a>
         </div>
         <div className={s.score}>
-          <span className={s.scoreNum}>{researchData.benchmark.score}</span>
+          <span className={s.scoreNum} data-tour="score">
+            {researchData.benchmark.score}
+          </span>
           <span className={s.mono}>
             {researchData.benchmark.metric} · {researchData.benchmark.dataset}
           </span>
@@ -376,7 +374,7 @@ export default function Home() {
               )}
               <h3 className={s.trackNum}>{col.y}</h3>
               {col.items.map((it, i) => (
-                <div key={it.co} className={`${s.stub} ${col.y === "2026" && i === col.items.length - 1 ? s.stubHot : ""}`} style={{ "--r": i % 2 ? "1.2deg" : "-1.2deg" } as CSSProperties}>
+                <div key={it.co} data-tour={roleStop(it.co)} className={`${s.stub} ${col.y === "2026" && i === col.items.length - 1 ? s.stubHot : ""}`} style={{ "--r": i % 2 ? "1.2deg" : "-1.2deg" } as CSSProperties}>
                   <span className={s.stubCo}>{it.co}</span>
                   <span className={s.mono}>
                     {it.role}
@@ -396,7 +394,7 @@ export default function Home() {
           What I build with
         </h2>
         {techArsenal.map((g) => (
-          <div className={s.toolCell} key={g.category}>
+          <div className={s.toolCell} key={g.category} data-tour={`tools:${slug(g.category)}`}>
             <h3 className={s.toolHead}>{g.category.replace(" // ", " / ").toLowerCase()}</h3>
             <div className={s.chips}>
               {g.skills.map((t) => (
@@ -436,7 +434,7 @@ export default function Home() {
 
       {/* footer: B8 plus the Pinterest footers (one giant word on the bottom edge), and you can throw it */}
       <footer className={s.footer} id="contact">
-        <div className={s.footTop}>
+        <div className={s.footTop} data-tour="contact">
           <h2 className={s.footHead}>
             Got a weird idea?
             <br />
@@ -477,7 +475,7 @@ export default function Home() {
             <a href="/arcade">Bored? The arcade&nbsp;→</a>
             <a href="/terminal">The terminal →</a>
           </div>
-          <div className={s.footCol}>
+          <div className={s.footCol} data-tour="now">
             <span className={s.label}>Right now</span>
             <p>{siteConfig.availability}.</p>
             <p>
@@ -524,5 +522,5 @@ function MoreRow({ p, i }: { p: (typeof moreProjects)[number]; i: number }) {
       </span>
     </>
   );
-  return <li>{p.href ? <a className={s.moreRow} href={p.href} target="_blank" rel="noreferrer">{inner}</a> : <div className={s.moreRow}>{inner}</div>}</li>;
+  return <li data-tour={`more:${slug(p.title)}`}>{p.href ? <a className={s.moreRow} href={p.href} target="_blank" rel="noreferrer">{inner}</a> : <div className={s.moreRow}>{inner}</div>}</li>;
 }

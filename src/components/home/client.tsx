@@ -10,7 +10,7 @@ const InteractionEffects = dynamic(() => import("@/components/InteractionEffects
 // The chat window loads the first time someone opens it.
 const KurianGPT = dynamic(() => import("./KurianGPT"), { ssr: false });
 
-export const SUGGEST = ["What are the smart glasses for?", "What's TriRank about?", "Is he open to internships?", "What does he build with?"];
+export const SUGGEST = ["What are the smart glasses for?", "What's TriRank about?", "Is he open to internships?", "What is he shipping this week?"];
 const openGPT = (q?: string) => window.dispatchEvent(new CustomEvent("open-kurian-gpt", { detail: { q } }));
 
 let top = 10; // the last thing you grabbed sits on top

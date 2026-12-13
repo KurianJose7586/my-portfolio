@@ -1,7 +1,7 @@
 import { experienceData, featuredProjects, moreProjects } from "./data";
 
 // Terminal project data is derived from data.ts so the two never drift.
-const slug = (title: string) => title.toLowerCase().replace(/[^a-z0-9]/g, "");
+export const slug = (title: string) => title.toLowerCase().replace(/[^a-z0-9]/g, "");
 const allProjects = [
   ...featuredProjects.map((p) => ({ title: p.title, line: p.tagline, body: p.description, tech: p.tech, href: p.links[0]?.href })),
   ...moreProjects.map((p) => ({ title: p.title, line: p.blurb, body: "", tech: p.tech, href: p.href })),

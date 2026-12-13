@@ -1161,6 +1161,7 @@ a.moreRow:hover { background: var(--accent); }
    Say hi under the thumb. Nothing here needs hover. */
 
 .onPhone { display: none; }
+:global(html[data-touring]) .orb, :global(html[data-touring]) .dock { visibility: hidden; } /* KurianGPT's tour bar takes their place */
 .deckBar { display: none; }
 .dock { display: none; }
 
