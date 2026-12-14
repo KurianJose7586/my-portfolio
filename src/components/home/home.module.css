@@ -70,6 +70,19 @@
   color: var(--ink);
 }
 .menu:popover-open { display: flex; flex-direction: column; }
+/* grows out of the Menu button and shrinks back into it. The box comes from client.tsx;
+   the fallback is the button's spot in the phone nav (88 × 56, top right). */
+@media (prefers-reduced-motion: no-preference) {
+  .menu {
+    --shut: inset(var(--t, 0px) var(--r, 0px) var(--b, calc(100% - 56px)) var(--l, calc(100% - 88px)));
+    clip-path: var(--shut);
+    transition: clip-path 0.5s cubic-bezier(0.6, 0, 0.2, 1), display 0.5s allow-discrete, overlay 0.5s allow-discrete; /* a soft start, so you see it leave the button */
+  }
+  .menu:popover-open { clip-path: inset(0); }
+  @starting-style {
+    .menu:popover-open { clip-path: var(--shut); }
+  }
+}
 .menu > button {
   align-self: flex-end;
   min-height: 44px;

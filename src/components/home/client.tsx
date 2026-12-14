@@ -263,10 +263,21 @@ export function Dock({ className, askClass }: { className: string; askClass: str
 }
 
 // The phone menu: the giant words on the accent (24). A native popover; a link closes it.
+// It grows out of the button: the click hands the CSS the button's box (--t --r --b --l).
 export function Menu({ className, panelClass, links }: { className: string; panelClass: string; links: [string, string][] }) {
   return (
     <>
-      <button className={className} popoverTarget="menu" aria-label="Open the menu">
+      <button
+        className={className}
+        popoverTarget="menu"
+        aria-label="Open the menu"
+        onClick={(e) => {
+          const b = e.currentTarget.getBoundingClientRect();
+          const { clientWidth: w, clientHeight: h } = document.documentElement;
+          const box = { t: b.top, r: w - b.right, b: h - b.bottom, l: b.left };
+          for (const [k, v] of Object.entries(box)) document.getElementById("menu")?.style.setProperty(`--${k}`, `${v}px`);
+        }}
+      >
         Menu
       </button>
       <div id="menu" popover="auto" className={panelClass}>
