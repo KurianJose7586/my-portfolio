@@ -16,6 +16,10 @@
   --mono: var(--font-space-mono), ui-monospace, monospace;
   --hand: var(--font-hand), cursive;
   --white: #fff; /* polaroid frames and sticker edges only */
+  /* the two big orange surfaces (hero slab, KurianGPT band): lit from the top left, with grain (refs 15, 19).
+     Use with background-blend-mode: overlay, normal. Small orange things stay flat. */
+  --lit: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0' intercept='.55'/%3E%3CfeFuncR type='linear' slope='1.8' intercept='-.4'/%3E%3CfeFuncG type='linear' slope='1.8' intercept='-.4'/%3E%3CfeFuncB type='linear' slope='1.8' intercept='-.4'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(130% 110% at 10% 0%, #ff7d3a, var(--accent) 50%, #b5330a);
 
   /* Anton caps are 0.86em tall; Inter Tight caps 0.73em. Sizes below set cap heights. */
   --cap-hero: min(15vw, 288px, calc((100svh - 282px - 3.5vw) / 2.1)); /* short screens: name and intro still fit */
@@ -149,7 +153,8 @@
   right: 0;
   top: calc(64px + 4vw);
   bottom: 0;
-  background: var(--accent);
+  background: var(--lit);
+  background-blend-mode: overlay, normal;
   border-left: var(--rule);
   border-top: var(--rule);
 }
@@ -878,7 +883,8 @@ a.moreRow:hover { background: var(--accent); }
   min-height: 560px;
   padding: 48px var(--m) 56px;
   border-bottom: var(--rule);
-  background: var(--accent);
+  background: var(--lit);
+  background-blend-mode: overlay, normal;
   color: var(--ink);
 }
 .ask {
@@ -1230,7 +1236,8 @@ a.moreRow:hover { background: var(--accent); }
     position: absolute;
     z-index: -1;
     inset: 20% 0 0 8%;
-    background: var(--accent);
+    background: var(--lit);
+    background-blend-mode: overlay, normal;
     border-left: var(--rule);
     border-top: var(--rule);
   }
