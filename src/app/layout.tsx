@@ -1,23 +1,17 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Space_Mono, Caveat } from "next/font/google";
+import { Space_Grotesk, Space_Mono } from "next/font/google";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
   subsets: ["latin"],
-  preload: false, // the old pages' face; the home page never asks for it
+  preload: false, // the arcade's face; the home page never asks for it
 });
 
 const spaceMono = Space_Mono({
   variable: "--font-space-mono",
   subsets: ["latin"],
   weight: ["400", "700"],
-});
-
-const caveat = Caveat({
-  variable: "--font-caveat",
-  subsets: ["latin"],
-  preload: false, // same: only the old pages use it
 });
 
 export const metadata: Metadata = {
@@ -49,7 +43,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${spaceMono.variable} ${caveat.variable} h-full antialiased scroll-smooth`}
+      className={`${spaceGrotesk.variable} ${spaceMono.variable} h-full antialiased scroll-smooth`}
     >
       <body className="min-h-full font-sans">{children}</body>
     </html>

@@ -16,6 +16,7 @@ const hand = Gochi_Hand({ weight: "400", subsets: ["latin"], variable: "--font-h
 
 
 // Experience grouped by the year each role started, between two bookends.
+// Each card also shows the first highlight with a real figure in it (90%, 100+), if there is one.
 const startYear = (period: string) => period.match(/\d{4}/)?.[0];
 const track = [
   { y: "2023", items: [{ co: "Galgotias University", role: "B.Tech CSE, AI & ML", line: "Signed up for four years of AI & ML.", now: false }] },
@@ -24,7 +25,7 @@ const track = [
     items: experienceData
       .filter((e) => startYear(e.period) === y)
       .reverse() // data.ts is newest first; the track reads left to right
-      .map((e) => ({ co: e.company.split(" — ")[0], role: `${e.role} · ${e.period}`, line: e.description, now: e.period.includes("Present") })),
+      .map((e) => ({ co: e.company.split(" — ")[0], role: `${e.role} · ${e.period}`, line: e.description, proof: e.highlights.find((h) => /\d[%+]/.test(h)), now: e.period.includes("Present") })),
   })),
   { y: "2027", items: [{ co: "Graduation", role: "B.Tech, done", line: "The degree, finally.", now: false }] },
 ];
@@ -126,6 +127,7 @@ export default function Home() {
         <div className={s.intro}>
           <p className={s.mono}>
             {heroData.typewriter[0]} {heroData.typewriter[1]}
+            <span className={s.open}>Open to internships and freelance AI work.</span>
           </p>
           <div className={s.heroBtns}>
             <a className={s.btn} href="#work">
@@ -349,6 +351,7 @@ export default function Home() {
           <span className={s.mono}>
             {researchData.benchmark.metric} · {researchData.benchmark.dataset}
           </span>
+          <p className={s.baseline}>{researchData.benchmark.baseline}</p>
         </div>
       </section>
 
@@ -381,6 +384,7 @@ export default function Home() {
                     {it.now && <b className={s.nowTag}> · now</b>}
                   </span>
                   <p className={s.stubLine}>{it.line}</p>
+                  {"proof" in it && it.proof && <p className={`${s.stubLine} ${s.proof}`}>{it.proof}</p>}
                 </div>
               ))}
             </li>

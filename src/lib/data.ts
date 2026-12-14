@@ -1,18 +1,3 @@
-// Full class names so Tailwind can see them; `color` fields below index into these.
-export const accentBg: Record<string, string> = {
-  "electric-cyan": "bg-electric-cyan",
-  "cyber-yellow": "bg-cyber-yellow",
-  "punch-pink": "bg-punch-pink",
-  white: "bg-paper",
-};
-
-export const accentText: Record<string, string> = {
-  "electric-cyan": "text-electric-cyan",
-  "cyber-yellow": "text-cyber-yellow",
-  "punch-pink": "text-punch-pink",
-  white: "text-ink",
-};
-
 export const siteConfig = {
   name: "Kurian Jose",
   role: "CS Student · AI Engineer",
@@ -50,19 +35,8 @@ export const featuredProjects: {
   tech: string[];
   status?: string;
   links: { label: string; href: string }[];
-  color: string;
   logo?: string;
 }[] = [
-  {
-    title: "AI Smart Glasses",
-    tagline: "The technician's view, live, to an engineer anywhere.",
-    description: "Built at Enestock. An engineer back at base sees what the technician sees and talks them through the job, while an AI checks every photo for defects. I worked out the glasses' Bluetooth protocol and built the app around it.",
-    tech: ["Kotlin", "Android", "Bluetooth LE", "Qwen3-VL"],
-    status: "Field-tested on night patrols",
-    // Add { label: "Watch the demo", href: "/glasses-demo.mp4" } once the final cut is in public/.
-    links: [],
-    color: "punch-pink",
-  },
   {
     title: "Huzuri",
     tagline: "The whole office, in one app.",
@@ -70,8 +44,16 @@ export const featuredProjects: {
     tech: ["FastAPI", "Next.js", "Kotlin", "Claude API"],
     status: "Live",
     links: [{ label: "Try the demo", href: "https://huzuri.in/login" }],
-    color: "cyber-yellow",
     logo: "/huzuri.png",
+  },
+  {
+    title: "AI Smart Glasses",
+    tagline: "The technician's view, live, to an engineer anywhere.",
+    description: "Built at Enestock. An engineer back at base sees what the technician sees and talks them through the job, while an AI checks every photo for defects. I worked out the glasses' Bluetooth protocol and built the app around it.",
+    tech: ["Kotlin", "Android", "Bluetooth LE", "Qwen3-VL"],
+    status: "Field-tested on night patrols",
+    // Add { label: "Watch the demo", href: "/glasses-demo.mp4" } once the final cut is in public/, then move this card back to the top.
+    links: [],
   },
   {
     title: "git blame the Constitution",
@@ -83,7 +65,6 @@ export const featuredProjects: {
       { label: "Open the reader", href: "https://kurianjose7586.github.io/git-blame-the-constitution/" },
       { label: "GitHub", href: "https://github.com/KurianJose7586/git-blame-the-constitution" },
     ],
-    color: "white",
   },
   {
     title: "TwinlyAI",
@@ -94,7 +75,6 @@ export const featuredProjects: {
       { label: "Try TwinlyAI", href: "https://www.twinlyai.app" },
       { label: "GitHub", href: "https://github.com/KurianJose7586/TwinlyAI-frontend" },
     ],
-    color: "electric-cyan",
     logo: "/twinlyAIlogo.png",
   },
   {
@@ -107,7 +87,6 @@ export const featuredProjects: {
       { label: "Website", href: "https://agent-notch-nine.vercel.app" },
       { label: "GitHub", href: "https://github.com/KurianJose7586/notch" },
     ],
-    color: "white",
     logo: "/agent-notch.png",
   },
   {
@@ -119,7 +98,6 @@ export const featuredProjects: {
       { label: "Landing page", href: "https://cablite.vercel.app" },
       { label: "GitHub", href: "https://github.com/KurianJose7586/Cablite-offline" },
     ],
-    color: "punch-pink",
     logo: "/cabliteicon.png",
   },
 ];
@@ -151,6 +129,7 @@ export const researchData = {
     score: "0.3825",
     metric: "MRR@10 Score",
     dataset: "MS MARCO Dataset",
+    baseline: "Plain keyword search gets 0.18 on the same test.",
   },
   tags: [
     { label: "Sparse", value: "BM25" },
@@ -166,17 +145,14 @@ export const techArsenal = [
   {
     category: "AI // MODELS",
     skills: ["RAG & Search", "LLM Evals", "Claude API", "vLLM", "LangGraph", "PyTorch"],
-    color: "punch-pink",
   },
   {
     category: "BACKEND // CLOUD",
     skills: ["FastAPI", "Node.js", "PostgreSQL", "Redis", "Docker", "AWS"],
-    color: "electric-cyan",
   },
   {
     category: "PRODUCT // DEVICES",
     skills: ["Next.js", "TypeScript", "Kotlin", "Android", "React Native", "Tailwind"],
-    color: "cyber-yellow",
   },
 ];
 
@@ -199,7 +175,6 @@ export const experienceData = [
       "Took them out on night patrols, into a train depot and a big station's parcel office.",
     ],
     tech: ["Kotlin", "Android", "Bluetooth LE", "vLLM"],
-    color: "cyber-yellow"
   },
   {
     role: "AI and Product Engineering Intern",
@@ -212,7 +187,6 @@ export const experienceData = [
       "Roughly halved the AI cost per student.",
     ],
     tech: ["Node.js", "pgvector", "Gemini", "Redis"],
-    color: "electric-cyan"
   },
   {
     role: "AI / Backend Engineer (Freelance)",
@@ -224,7 +198,6 @@ export const experienceData = [
       "When it doesn't know a place, it scrapes it, stores it and tries again.",
     ],
     tech: ["FastAPI", "Qdrant", "Fly.io"],
-    color: "punch-pink"
   },
   {
     role: "AI/ML Developer Intern",
@@ -236,7 +209,6 @@ export const experienceData = [
       "Automated GST reconciliation across 1,200+ invoices.",
     ],
     tech: ["Python", "Flask", "FAISS", "Docker"],
-    color: "white"
   },
   {
     role: "Tech Lead & Core Member",
@@ -248,7 +220,6 @@ export const experienceData = [
       "Mentor students on AI and backend projects.",
     ],
     tech: ["Mentoring", "Events"],
-    color: "punch-pink"
   }
 ];
 

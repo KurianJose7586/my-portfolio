@@ -12,7 +12,6 @@
   /* Fonts */
   --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui;
   --font-mono: var(--font-space-mono), ui-monospace, SFMono-Regular;
-  --font-caveat: var(--font-caveat), cursive;
 
   /* Hard shadows: the only three sizes on the site */
   --shadow-brutal-sm: 3px 3px 0 0 #000;
