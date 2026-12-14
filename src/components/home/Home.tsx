@@ -7,7 +7,7 @@ import { projectDetails } from "@/lib/projectDetails";
 import { roleStop } from "@/lib/tour";
 import { slug } from "@/lib/terminalData";
 import { bioData, experienceData, featuredProjects, heroData, moreProjects, numbers, researchData, siteConfig, techArsenal } from "@/lib/data";
-import { Ask, Avatar, Clock, ContactForm, Count, Dock, Drag, GPT, Live, Menu, OpenGPT, Toss } from "./client";
+import { Ask, Avatar, Clock, ContactForm, Count, Dock, Drag, GPT, Live, Menu, OpenGPT, Poke, Toss } from "./client";
 import s from "./home.module.css";
 
 const anton = Anton({ weight: "400", subsets: ["latin"], variable: "--font-anton" });
@@ -137,7 +137,10 @@ export default function Home() {
           </div>
         </div>
         <div className={s.figure}>
-          <Image className={s.photo} src="/redesign/devfest-cutout.webp" alt="Kurian at DevFest Noida 2025, holding an Octocat plush" width={951} height={1417} sizes="(max-width: 767px) 80vw, 40vw" priority />
+          <Poke className={s.poke} madClass={s.mad} bubbleClass={s.say}>
+            <Image className={s.photo} src="/redesign/devfest-cutout.webp" alt="Kurian at DevFest Noida 2025, holding an Octocat plush" width={951} height={1417} sizes="(max-width: 767px) 80vw, 40vw" priority />
+            <Image className={`${s.photo} ${s.angry}`} src="/redesign/devfest-angry.webp" alt="" width={951} height={1417} sizes="(max-width: 767px) 80vw, 40vw" />
+          </Poke>
           <p className={`${s.hand} ${s.heroNote}`} aria-hidden>
             <span className={s.write}>hi, that&apos;s me!</span>
             <Arrow v="left" className={s.doodle} />

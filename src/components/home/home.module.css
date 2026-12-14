@@ -214,6 +214,45 @@
   filter: drop-shadow(4px 0 0 var(--white)) drop-shadow(-4px 0 0 var(--white)) drop-shadow(0 -4px 0 var(--white))
     drop-shadow(8px 8px 0 var(--ink));
 }
+/* poke the photo (Poke in client.tsx): the angry version waits on top and swaps in, and a bubble talks back */
+.poke { position: relative; height: 100%; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.angry { position: absolute; inset: 0; visibility: hidden; }
+.mad .angry { visibility: visible; }
+.mad > :first-child { visibility: hidden; }
+.figure:has(.mad) { z-index: 4; } /* the bubble goes over the name */
+.figure:has(.mad) .heroNote { visibility: hidden; } /* the bubble talks instead */
+.say {
+  position: absolute;
+  z-index: 3;
+  left: 84%; /* off his right temple, clear of the face */
+  top: 14%;
+  translate: 0 -100%;
+  transform-origin: 0 100%;
+  width: max-content;
+  max-width: 60cqw;
+  padding: 6px 12px 8px;
+  background: var(--white);
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  font: 400 clamp(20px, 6cqw, 30px)/1 var(--hand);
+  text-align: center;
+  pointer-events: none;
+  animation: pop 0.25s var(--ease) both;
+}
+.say::after { /* the tail, down to his head */
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 12px;
+  border: solid transparent;
+  border-width: 12px 8px 0;
+  border-top-color: var(--ink);
+}
+@keyframes pop { from { scale: 0.3; opacity: 0; } }
+@media (max-width: 767px) { /* the photo hugs the right edge here: the bubble hangs left, over the name */
+  .say { left: auto; right: 22%; top: 4%; transform-origin: 100% 100%; max-width: 190px; }
+  .say::after { left: auto; right: 12px; }
+}
 .heroNote {
   position: absolute;
   left: 97%;

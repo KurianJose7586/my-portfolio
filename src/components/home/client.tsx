@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { getOrCreateSessionId, presenceFetch, presenceHeartbeat } from "@/lib/session";
 
@@ -44,6 +44,47 @@ export function Drag({ className, style, children }: { className: string; style:
       }}
     >
       {children}
+    </div>
+  );
+}
+
+// Poke the hero photo: it swaps to the angry-filter version (made by ../design-refs/angry-filter.py), wobbles
+// and talks back from beside his head. Zones are boxes in % of the photo, checked in order; the last one catches the rest.
+// Poking the same zone again moves on to its next line.
+const POKES = [
+  { x: [48, 90], y: [0, 10], lines: ["ouch", "hey, careful with the hair", "my hair isn't messy enough for you?", "it took years to get it this messy", "ok now it's too messy"] },
+  { x: [50, 84], y: [10, 32], lines: ["ouch", "no amaze", "that's my face", "personal space pls", "I'm telling GitHub"] },
+  { x: [44, 92], y: [56, 84], lines: ["hey, that's Mona", "she's shy", "get your own at DevFest"] },
+  { x: [0, 100], y: [0, 100], lines: ["hey!", "rude", "ok that tickles", "I'm trying to look professional here"] },
+];
+
+export function Poke({ className, madClass, bubbleClass, children }: { className: string; madClass: string; bubbleClass: string; children: ReactNode }) {
+  const [said, setSaid] = useState<{ id: number; text: string } | null>(null);
+  const counts = useRef<number[]>([]);
+  const calm = useRef<ReturnType<typeof setTimeout>>(undefined);
+  return (
+    <div
+      className={`${className} ${said ? madClass : ""}`}
+      onClick={(e) => {
+        const r = e.currentTarget.getBoundingClientRect();
+        const x = ((e.clientX - r.left) / r.width) * 100;
+        const y = ((e.clientY - r.top) / r.height) * 100;
+        const i = POKES.findIndex((z) => x >= z.x[0] && x <= z.x[1] && y >= z.y[0] && y <= z.y[1]);
+        const n = (counts.current[i] = (counts.current[i] ?? -1) + 1);
+        setSaid({ id: Date.now(), text: POKES[i].lines[n % POKES[i].lines.length] });
+        clearTimeout(calm.current);
+        calm.current = setTimeout(() => setSaid(null), 2200);
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        for (const img of e.currentTarget.querySelectorAll("img"))
+          img.animate([{ rotate: "0deg" }, { rotate: "-3deg", scale: "1.03 0.97" }, { rotate: "2.5deg" }, { rotate: "-1.5deg" }, { rotate: "0deg" }], { duration: 380, easing: "ease-out" });
+      }}
+    >
+      {children}
+      {said && (
+        <span key={said.id} className={bubbleClass} aria-hidden>
+          {said.text}
+        </span>
+      )}
     </div>
   );
 }
